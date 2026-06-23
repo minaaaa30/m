@@ -1,0 +1,907 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday Nonna 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ── زينة الركن الشمال العلوي ── */
+  .top-left-decor-container {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0; 
+    z-index: 15;
+    pointer-events: none;
+  }
+  .top-left-decor-container img {
+    width: 280px; 
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+
+  /* ── زينة السقف ── */
+  .top-ceiling-decor-container {
+    position: absolute;
+    top: 0;
+    left: 0; 
+    right: 0;
+    display: flex;
+    flex-wrap: nowrap; 
+    overflow: hidden; 
+    gap: 0; 
+    padding: 0;
+    z-index: 12;
+    pointer-events: none;
+  }
+  .top-ceiling-decor-container img {
+    flex-shrink: 0; 
+    width: 260px; 
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+
+  .top-left-img {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 280px;
+    height: auto;
+    z-index: 20;
+  }
+  
+  /* ── تنسيق الصور الثابتة في الركن الشمال تحت ── */
+  .bottom-left-container {
+    position: absolute;
+    bottom: 8%;
+    left: 4%;
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .bottom-left-container img {
+    width: 140px;
+    height: auto;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+    pointer-events: auto;
+  }
+
+  /* ── تنسيق صورة coco_g ── */
+  .bottom-scroll-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 150px; 
+    padding-bottom: 80px; 
+    z-index: 10;
+  }
+  .bottom-scroll-container img {
+    width: 280px; 
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+  }
+
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --pink:   #f4a7b9;
+    --pink2:  #e8789a;
+    --deep:   #d45c7a;
+    --blush:  #fce4ec;
+    --lilac:  #e8d5f5;
+    --text:   #5c3346;
+    --muted:  #b07a90;
+    --white:  #ffffff;
+  }
+  html,body{width:100%;height:100%;font-family:'Lato',sans-serif;background:#fff0f5;overflow-x:hidden;}
+  #bg-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+  /* ══════════════════════════════
+     SLIDES CONTAINER
+  ══════════════════════════════ */
+  #s-slides{
+    background:#fff8fb;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow-x: hidden;
+    overflow-y: auto; 
+    transition: background-color 1s ease; 
+  }
+  
+  .slides-track{
+    width:100%; height:100%;
+    position:relative;
+  }
+  
+  .slide{
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    padding: 5rem 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.02);
+    transition: opacity 1s ease, transform 1s ease, visibility 1s;
+    pointer-events: none;
+  }
+
+  .slide.active{
+    position: relative;
+    opacity: 1; 
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+    z-index: 5;
+  }
+
+  /* ── السلايد الأولى ── */
+  #slide-1 {
+    background: url('roro.png') center/cover no-repeat;
+    background-attachment: local; 
+    padding-top: 240px; 
+    height: auto; 
+  }
+
+  /* السلايد الثانية */
+  #slide-2 {
+    justify-content: flex-start;
+  }
+  #slide-2.active {
+    background-color: #500b14 !important;
+    background-image: none !important;
+    min-height: 250vh;
+  }
+
+  #basket-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3; 
+  }
+
+  /* صورة الشمس الكبيرة الخلفية */
+  .center-sun-img {
+    position: relative; 
+    margin-top: 60px; 
+    width: 450px;       
+    height: auto;
+    pointer-events: none;
+    z-index: 1;         
+    filter: drop-shadow(0 12px 28px rgba(0,0,0,0.5));
+    display: block;
+  }
+
+  /* ── حاوية وعناصر الرسالة الجديدة (tt) والـ Wide Paper ── */
+  .bottom-images-container {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin-top: 40px; 
+    margin-bottom: 80px;
+    z-index: 4;
+    position: relative;
+  }
+
+  /* منطقة الرسالة المكتوبة المترتبة فوق الظرف */
+  .message-speech-bubble {
+    position: relative;
+    background: #fffdf9;
+    border: 2px solid #e5c158;
+    padding: 22px 28px;
+    border-radius: 20px;
+    width: 360px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+    color: #4a1525;
+    font-size: 1.1rem;
+    font-weight: bold;
+    line-height: 1.6;
+    margin-bottom: 5px; 
+    z-index: 5;
+    animation: bubbleFloat 3s ease-in-out infinite alternate;
+  }
+
+  /* السهم الصغير الخارج من فقاعة الكلام للظرف */
+  .message-speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 12px 12px 0;
+    border-style: solid;
+    border-color: #fffdf9 transparent;
+    display: block;
+    width: 0;
+  }
+  .message-speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 13px 13px 0;
+    border-style: solid;
+    border-color: #e5c158 transparent;
+    display: block;
+    width: 0;
+    z-index: -1;
+  }
+
+  /* تنسيق صورة الرسالة المحدثة tt.jpg */
+  .tt-msg-img {
+    width: 260px;
+    max-width: 70%;
+    height: auto;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.5));
+    display: block;
+  }
+
+  .s2-paper3-bottom-wide {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.4));
+    display: block;
+    margin-top: 20px;
+  }
+
+  .slide-2-center-container {
+    position: relative;
+    z-index: 4; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding-top: 80px;
+  }
+
+  /* nav dots */
+  .slide-nav{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+    display:flex;gap:10px;z-index:100;
+  }
+  .slide-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(244,167,185,.35);
+    cursor:pointer;transition:background .25s,transform .25s;
+  }
+  .slide-dot.active{background:var(--deep);transform:scale(1.3);}
+
+  /* arrows */
+  .slide-arrow{
+    position:fixed;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,.85);
+    border:1px solid rgba(244,167,185,.5);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:100;
+    font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--deep);
+    transition:background .2s,transform .2s;
+    box-shadow:0 2px 10px rgba(232,120,154,.12);
+  }
+  .slide-arrow:hover{background:var(--pink);color:#fff;}
+  .slide-arrow.left{left:14px;}
+  .slide-arrow.right{right:14px;}
+  .slide-arrow.hidden{opacity:0;pointer-events:none;}
+
+  .cake-slide-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:.85rem;color:var(--pink2);letter-spacing:5px;text-transform:uppercase;margin-bottom:.5rem;}
+  
+  #cake-wrap{
+    display:inline-block;
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 20px;
+  }
+  .birthday-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+    animation: bannerFloat 4s ease-in-out infinite;
+  }
+
+  #blow-btn{
+    margin-top:1.5rem;
+    background: linear-gradient(135deg, #f4a7b9, #e8789a);
+    color: #fff;
+    border: none;
+    border-radius: 25px; 
+    padding: .8rem 3rem;
+    font-size: .9rem;
+    font-family:'Lato',sans-serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .3s ease;
+    box-shadow: 0 0 15px rgba(232, 120, 154, 0.5), 0 4px 10px rgba(0, 0, 0, 0.1); 
+    position: relative;
+    overflow: hidden;
+    z-index: 20;
+  }
+  #blow-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(232, 120, 154, 0.8), 0 6px 15px rgba(0, 0, 0, 0.15); 
+    background: linear-gradient(135deg, #e8789a, #d45c7a);
+  }
+  #blow-btn:active { transform: translateY(1px); }
+  #blow-btn.done{
+    background:var(--lilac);
+    color:#9b59b6;
+    border-color:#c9a8e0;
+    pointer-events:none;
+    box-shadow: none;
+  }
+
+  /* ── SLIDE 2: DOORS ── */
+  .doors-row {
+    display: flex;
+    gap: 50px; 
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px; 
+  }
+  .door-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .mini-door {
+    width: 85px; 
+    height: 125px; 
+    position: relative;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .mini-door:hover { transform: translateY(-6px) scale(1.05); }
+  .mini-door-frame {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px 12px 0 0;
+    background: #b0b8c1;
+    border: 3px solid #8a9199;
+  }
+  .mini-door-stripe {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background: repeating-linear-gradient(45deg,#f5c518 0,#f5c518 5px,#2a2a2a 5px,#2a2a2a 10px);
+    overflow: hidden;
+    z-index: 2;
+  }
+  .mini-door-panel {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: 3px;
+    bottom: 16px;
+    border-radius: 8px 8px 0 0;
+    background: var(--dc);
+    transform-origin: left center;
+    transition: transform .6s cubic-bezier(.4,0,.2,1);
+    z-index: 1;
+  }
+  .mini-door.open .mini-door-panel {
+    transform: perspective(300px) rotateY(-75deg);
+  }
+  .mini-door-panel::after {
+    content: '✿';
+    font-size: 1rem;
+    color: rgba(255,255,255,.75);
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .mini-door-red {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #cc2244;
+    border: 2px solid #aa1133;
+    z-index: 3;
+  }
+  .mini-door-knob {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d4a843;
+    z-index: 2;
+  }
+
+  .door-arrow-img {
+    width: 50px;
+    height: 50px;
+    opacity: 0; 
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    margin-top: 5px;
+  }
+  .door-wrapper.door-open .door-arrow-img {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .door-circle-container {
+    width: 220px; 
+    height: 220px;
+    margin-top: 5px;
+    position: relative;
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 5;
+  }
+  .door-wrapper.door-open .door-circle-container {
+    opacity: 1;
+    transform: scale(1);
+    animation: floatCircle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatCircle {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1) translateY(-10px); }
+  }
+
+  @keyframes bubbleFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-6px); }
+  }
+
+  .door-content-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+
+  /* petals */
+  .petal{position:fixed;bottom:-40px;pointer-events:none;z-index:1;animation:petalFloat var(--pd) linear forwards;opacity:.6;}
+  @keyframes petalFloat{0%{transform:translateY(0) rotate(0deg) translateX(0);}50%{transform:translateY(-50vh) rotate(180deg) translateX(var(--px));}100%{transform:translateY(-110vh) rotate(360deg) translateX(0);opacity:0;}}
+
+  #confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:150;width:100%;height:100%;}
+
+  .cake-scene {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sully-img{
+    width: 280px; 
+    max-width: 30vw;
+    z-index: 10;
+    pointer-events: none;
+    animation: sullyFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,.12));
+    position: fixed;
+    right: 5%; 
+    top: 50%; 
+    transform: translateY(-50%);
+  }
+
+  @keyframes bannerFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes sullyFloat{
+    0%{ transform: translateY(-50%) translateX(0); }
+    50%{ transform: translateY(-53%) translateX(2px); }
+    100%{ transform: translateY(-50%) translateX(0); }
+  }
+
+  @media (max-width: 1100px) {
+    .doors-row { gap: 20px; }
+    .door-circle-container { width: 160px; height: 160px; }
+    .center-sun-img { width: 360px; }
+  }
+  @media (max-width: 768px) {
+    .sully-img { position: relative; right: auto; top: auto; transform: none; margin-top: 20px; width: 200px; animation: bannerFloat 3s ease-in-out infinite; }
+    .doors-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .door-circle-container { width: 140px; height: 140px; }
+    #slide-1 { padding-top: 300px; } 
+    .top-ceiling-decor-container { left: 0; padding-top: 0; } 
+    .top-ceiling-decor-container img { width: 160px; } 
+    .top-left-decor-container { top: 140px; }
+    .top-left-decor-container img { width: 160px; }
+    .bottom-left-container { bottom: 5%; left: 2%; gap: 10px; }
+    .bottom-left-container img { width: 90px; }
+    .bottom-scroll-container img { width: 200px; } 
+    .bottom-scroll-container { margin-top: 100px; }
+    .center-sun-img { width: 280px; margin-top: 40px; } 
+    .bottom-images-container { margin-top: 30px; width: 95%; }
+    .tt-msg-img { width: 200px; }
+    .message-speech-bubble { width: 280px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="s1-bg-music" src="WhatsApp.mp3" loop></audio>
+<audio id="s2-bg-music" src="Tangled.mp3" loop></audio>
+
+<canvas id="bg-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="screen" id="s-slides">
+  <div class="slides-track">
+
+    <div class="slide active" id="slide-1">
+      
+      <div class="top-left-decor-container">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+      </div>
+
+      <div class="top-ceiling-decor-container">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+        <img src="yes.jpg" alt="decor">
+      </div>
+      
+      <div class="bottom-left-container">
+        <img src="bbb.png" alt="bbb">
+        <img src="pooow.png" alt="pooow">
+      </div>
+
+      <div class="cake-slide-tag">make a wish</div>
+      
+      <div class="cake-scene">
+        <img src="sulley.png" class="sully-img" alt="Sully">
+        <div id="cake-wrap">
+          <img src="happy_birthday.png" alt="Happy Birthday" class="birthday-banner-img">
+        </div>
+      </div>
+      <button id="blow-btn">دوسي هنا 🎉</button>
+
+      <div class="bottom-scroll-container">
+        <img src="coco_g.png" alt="coco_g">
+      </div>
+      
+    </div>
+
+    <div class="slide" id="slide-2">
+      <div class="slide-2-center-container">
+        <div class="doors-row" id="doors-row"></div>
+      </div>
+
+      <img src="sun2.JPG" class="center-sun-img" alt="Sun Background">
+      <canvas id="basket-canvas"></canvas>
+
+      <div class="bottom-images-container">
+        <div class="message-speech-bubble">
+انتي احلي حاجه في حياتي 🙂❤️ .. انا بحبك ي نونه 🙂❤️❤️❤️❤️        </div>
+        
+        <img src="tt.jpg" class="tt-msg-img" alt="Message Letter">
+        <img src="paper3.jpg" class="s2-paper3-bottom-wide" alt="Paper 3 Wide">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slide-arrow left hidden" id="arrow-left">‹</div>
+  <div class="slide-arrow right" id="arrow-right">›</div>
+  <div class="slide-nav" id="slide-nav"></div>
+</div>
+
+<script>
+const MESSAGES=[
+  {dc:'#f8c8d4', img:'door1.jpeg'}, 
+  {dc:'#d8b4fe', img:'door2.jpeg'}, 
+  {dc:'#fde68a', img:'door3.jpeg'}, 
+  {dc:'#bbf7d0', img:'door4.jpg'}   
+];
+
+function buildDoors(){
+  const row=document.getElementById('doors-row');
+  if(row.children.length) return;
+  MESSAGES.forEach((m,i)=>{
+    const wrapper = document.createElement('div');
+    wrapper.className = 'door-wrapper' + (i===0 ? ' door-open' : '');
+    
+    wrapper.innerHTML=`
+      <div class="mini-door ${i===0?'open':''}" data-index="${i}">
+        <div class="mini-door-frame"></div>
+        <div class="mini-door-stripe"></div>
+        <div class="mini-door-panel" style="--dc:${m.dc}">
+          <div class="mini-door-red"></div>
+          <div class="mini-door-knob"></div>
+        </div>
+      </div>
+      
+      <img src="arrow.png" class="door-arrow-img" alt="arrow">
+
+      <div class="door-circle-container">
+        <img src="${m.img}" class="door-content-img" alt="Content">
+      </div>
+    `;
+    
+    wrapper.querySelector('.mini-door').addEventListener('click',()=>selectDoor(i));
+    row.appendChild(wrapper);
+  });
+}
+
+function selectDoor(i){
+  document.querySelectorAll('.door-wrapper').forEach((wrap, j) => {
+    const door = wrap.querySelector('.mini-door');
+    if (j === i) {
+      door.classList.add('open');
+      wrap.classList.add('door-open');
+    } else {
+      door.classList.remove('open');
+      wrap.classList.remove('door-open');
+    }
+  });
+}
+
+// تعديل الدالة لتبدأ السلايدات فوراً عند تحميل الصفحة مباشرة
+window.addEventListener('DOMContentLoaded', () => {
+  launchSlides();
+});
+
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');let pts=[];
+  function init(){
+    c.width=window.innerWidth;c.height=window.innerHeight;
+    pts=Array.from({length:100},()=>({
+      x:Math.random()*c.width,y:Math.random()*c.height,
+      r:Math.random()*2+.3,a:Math.random(),da:(Math.random()-.5)*.01,
+      dy:-(Math.random()*.1+.03),
+      col:['#f4a7b9','#e8789a','#ffd6e7','#c9a8e0','#ffb3c6','#fff'][~~(Math.random()*6)]
+    }));
+  }
+  init();window.addEventListener('resize',init);
+  function draw(){
+    c.width=window.innerWidth;c.height=window.innerHeight;
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{
+      p.y+=p.dy;if(p.y<-4)p.y=c.height+4;
+      p.a+=p.da;if(p.a>1||p.a<0)p.da*=-1;
+      ctx.save();ctx.globalAlpha=Math.max(0,Math.min(.75,p.a));
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.col;ctx.fill();ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+const TOTAL_SLIDES=2;
+let currentSlide=0;
+
+const basketImg = new Image();
+basketImg.src = 'basket.png'; 
+
+const bCanvas = document.getElementById('basket-canvas');
+const bCtx = bCanvas.getContext('2d');
+let basketParticles = [];
+let basketAnimationActive = false;
+
+function initBasketConfetti() {
+  bCanvas.width = bCanvas.parentElement.offsetWidth;
+  bCanvas.height = bCanvas.parentElement.offsetHeight;
+  
+  basketParticles = [];
+  for(let i=0; i<120; i++) {
+    basketParticles.push({
+      x: Math.random() * bCanvas.width,
+      y: bCanvas.height + 50 + (Math.random() * bCanvas.height), 
+      size: 40 + Math.random() * 20, 
+      speedY: -(1.5 + Math.random() * 2) 
+    });
+  }
+  
+  if(!basketAnimationActive) {
+    basketAnimationActive = true;
+    animateBasketConfetti();
+  }
+}
+
+function animateBasketConfetti() {
+  if(!basketAnimationActive) return;
+  bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+  
+  basketParticles.forEach(p => {
+    p.y += p.speedY; 
+    
+    if(p.y < -60) {
+      p.y = bCanvas.height + 50;
+      p.x = Math.random() * bCanvas.width;
+    }
+    
+    bCtx.save();
+    bCtx.translate(p.x, p.y);
+    
+    if(basketImg.complete) {
+      bCtx.drawImage(basketImg, -p.size/2, -p.size/2, p.size, p.size);
+    }
+    bCtx.restore();
+  });
+  
+  requestAnimationFrame(animateBasketConfetti);
+}
+
+function buildNavDots(){
+  const nav=document.getElementById('slide-nav');
+  nav.innerHTML='';
+  for(let i=0;i<TOTAL_SLIDES;i++){
+    const dot=document.createElement('div');
+    dot.className='slide-dot'+(i===0?' active':'');
+    dot.addEventListener('click',()=>goToSlide(i));
+    nav.appendChild(dot);
+  }
+}
+
+function goToSlide(i){
+  if(i<0||i>=TOTAL_SLIDES) return;
+  
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.slide-dot');
+  
+  slides.forEach(s => s.classList.remove('active'));
+  dots.forEach(d => d.classList.remove('active'));
+  
+  slides[i].classList.add('active');
+  dots[i].classList.add('active');
+  
+  document.getElementById('arrow-left').classList.toggle('hidden', i===0);
+  document.getElementById('arrow-right').classList.toggle('hidden', i===TOTAL_SLIDES-1);
+  
+  currentSlide = i;
+  
+  const trackContainer = document.getElementById('s-slides');
+  trackContainer.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const music1 = document.getElementById('s1-bg-music');
+  const music2 = document.getElementById('s2-bg-music');
+
+  if (i === 0) {
+    trackContainer.style.backgroundColor = "#fff8fb";
+    basketAnimationActive = false; 
+
+    if(music2) music2.pause();
+    if(music1) {
+      music1.play().catch(e => console.log("الصوت يحتاج تفاعل أولاً:", e));
+    }
+  } 
+  else if (i === 1) {
+    trackContainer.style.backgroundColor = "#500b14";
+    buildDoors();
+    setTimeout(initBasketConfetti, 300);
+
+    if(music1) music1.pause();
+    if(music2) {
+      music2.play().catch(e => console.log("الصوت يحتاج تفاعل أولاً:", e));
+    }
+  }
+}
+
+document.getElementById('arrow-left').addEventListener('click',()=>goToSlide(currentSlide-1));
+document.getElementById('arrow-right').addEventListener('click',()=>goToSlide(currentSlide+1));
+
+function launchSlides(){
+  const sS=document.getElementById('s-slides');
+  sS.classList.remove('hidden');
+  buildNavDots();
+  goToSlide(0);
+  startPetals();
+}
+
+function startPetals(){
+  const s=['🌸','✨','🌷','💗','🌺'];
+  setInterval(()=>{
+    const h=document.createElement('div');h.classList.add('petal');
+    h.textContent=s[~~(Math.random()*s.length)];
+    const dur=(4+Math.random()*4).toFixed(1);
+    h.style.cssText=`left:${Math.random()*100}vw;font-size:${10+Math.random()*10}px;--pd:${dur}s;--px:${(Math.random()-.5)*60}px;`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),(parseFloat(dur)+.3)*1000);
+  },500);
+}
+
+const cc=document.getElementById('confetti-canvas'),cctx=cc.getContext('2d');
+let cps=[],crun=false;
+
+function launchConfetti(){
+  cc.width=window.innerWidth;cc.height=window.innerHeight;
+  const cols=['#f4a7b9','#e8789a','#ffd6e7','#c9a8e0','#ffb3c6','#fff','#ffdd57'];
+  
+  cps=[];
+  for(let i=0; i<200; i++){
+    cps.push({
+      x: Math.random() * cc.width,
+      y: -20 - (Math.random() * 900), 
+      w: 6 + Math.random()*6,
+      h: 9 + Math.random()*5,
+      col: cols[~~(Math.random()*cols.length)],
+      rot: Math.random()*360,
+      drot: (Math.random()-.5)*5,
+      dy: 1.5 + Math.random()*2.5,  
+      dx: (Math.random()-.5)*1,
+      gravity: 0.05,                
+      friction: 0.99
+    });
+  }
+  if(!crun) { crun=true; animC(); }
+}
+
+function animC(){
+  if(!crun)return;
+  cctx.clearRect(0,0,cc.width,cc.height);
+  let alive=0;
+  
+  cps.forEach(p=>{
+    p.y += p.dy;
+    p.x += p.dx;
+    p.rot += p.drot;
+    
+    if(p.y < cc.height) alive++;
+    
+    cctx.save();
+    cctx.translate(p.x, p.y);
+    cctx.rotate(p.rot * Math.PI / 180);
+    cctx.fillStyle = p.col;
+    cctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    cctx.restore();
+  });
+  
+  if(alive > 0) {
+    requestAnimationFrame(animC);
+  } else {
+    crun = false;
+  }
+}
+
+document.getElementById('blow-btn').addEventListener('click', function() {
+  this.classList.add('done');
+  this.textContent = 'ba7bik ya Nonnaaaa ✨';
+  launchConfetti();
+});
+</script>
+</body>
+</html>
